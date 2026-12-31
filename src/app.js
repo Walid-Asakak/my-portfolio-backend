@@ -1,5 +1,6 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
+const cors = require('cors');
 
 const authRoutes = require('./routes/auth.routes');
 const categoryRoutes = require('./routes/category.routes');
@@ -15,6 +16,10 @@ const experienceSkillRoutes = require('./routes/experienceSkill.routes');
 const app = express();
 
 // Middlewares :
+if (process.env.FRONT_URL) {
+    app.use(cors({ origin: process.env.FRONT_URL, credentials: true }));
+}
+
 app.use(express.json());
 app.use(cookieParser());
 
