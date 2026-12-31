@@ -19,6 +19,10 @@ Profile.init(
             type: DataTypes.STRING(50),
             allowNull: false
         },
+        title: {
+            type: DataTypes.STRING(255),
+            allowNull: false
+        },
         picture: {
             type: DataTypes.STRING(255),
             allowNull: false
@@ -36,6 +40,10 @@ Profile.init(
             allowNull: false
         },
         linkedin: {
+            type: DataTypes.STRING(255),
+            allowNull: false
+        },
+        malt: {
             type: DataTypes.STRING(255),
             allowNull: false
         },

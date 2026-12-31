@@ -6,7 +6,7 @@ const profileRepository = new BaseRepository(Profile);
 // Create a new profile (only admin)
 const createNewProfile = async (req, res) => {
     try {
-        const {firstname, lastname, picture, description, phone_number, github, linkedin, cv} = req.body;
+        const {firstname, lastname, title, picture, description, phone_number, github, linkedin, malt, cv} = req.body;
 
         // Get the authenticated admin :
         const id_admin = req.auth.adminId;
@@ -15,11 +15,13 @@ const createNewProfile = async (req, res) => {
         if (
             !firstname || !firstname.trim() ||
             !lastname || !lastname.trim() ||
+            !title || !title.trim() ||
             !picture || !picture.trim() ||
             !description || !description.trim() ||
             !phone_number || !phone_number.trim() ||
             !github || !github.trim() ||
             !linkedin || !linkedin.trim() ||
+            !malt || !malt.trim() ||
             !cv || !cv.trim()
         ) {
             return res.status(400).json({
@@ -42,11 +44,13 @@ const createNewProfile = async (req, res) => {
         const newProfile = await profileRepository.create({
             firstname: firstname.trim(),
             lastname: lastname.trim(),
+            title: title.trim(),
             picture: picture.trim(),
             description: description.trim(),
             phone_number: phone_number.trim(),
             github: github.trim(),
             linkedin: linkedin.trim(),
+            malt: malt.trim(),
             cv: cv.trim(),
             id_admin
         });
@@ -105,17 +109,19 @@ const getProfileById = async (req, res) => {
 const updateProfile = async(req, res) => {
     try{
         const {id} = req.params;
-        const {firstname, lastname, picture, description, phone_number, github, linkedin, cv} = req.body;
+        const {firstname, lastname, title, picture, description, phone_number, github, linkedin, malt, cv} = req.body;
 
         // All required fields must be provided
         if (
             !firstname || !firstname.trim() ||
             !lastname || !lastname.trim() ||
+            !title || !title.trim() ||
             !picture || !picture.trim() ||
             !description || !description.trim() ||
             !phone_number || !phone_number.trim() ||
             !github || !github.trim() ||
             !linkedin || !linkedin.trim() ||
+            !malt || !malt.trim() ||
             !cv || !cv.trim()
         ) {
             return res.status(400).json({
@@ -142,11 +148,13 @@ const updateProfile = async(req, res) => {
         await profileRepository.update(profile, {
             firstname: firstname.trim(),
             lastname: lastname.trim(),
+            title: title.trim(),
             picture: picture.trim(),
             description: description.trim(),
             phone_number: phone_number.trim(),
             github: github.trim(),
             linkedin: linkedin.trim(),
+            malt: malt.trim(),
             cv: cv.trim()
         });
 
